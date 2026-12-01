@@ -164,7 +164,66 @@ max-width: 600px {
   .player-hand {
     gap: 5px;
   }
+.card {
+  width: 58px;
+  height: 86px;
+  border-radius: 7px;
+  background: #e9e9e9;
+  color: #171717;
+  border: 1px solid #aaa;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px;
+  font-size: 17px;
+  font-weight: bold;
+  box-shadow: 0 3px 8px #0008;
+}
 
+.card.red {
+  color: #d52d43;
+}
+
+.card.back {
+  background: linear-gradient(135deg, #252e42, #101722);
+  border: 1px solid #65718a;
+  position: relative;
+}
+
+.card.back::after {
+  content: "A";
+  margin: auto;
+  color: #8b9bb9;
+  font-size: 25px;
+}
+
+.card-corner {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.card-center {
+  align-self: center;
+  font-size: 24px;
+}
+
+.player-hand .card {
+  flex-shrink: 0;
+}
+
+max-width: 600px {
+  .card {
+    width: 43px;
+    height: 66px;
+    padding: 4px;
+    font-size: 14px;
+  }
+
+  .card-center {
+    font-size: 19px;
+  }
+}
   .game-controls button {
     padding: 12px 20px;
   }
