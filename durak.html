@@ -76,7 +76,7 @@
     const red = card.suit === "♥" || card.suit === "♦";
 
     return `
-      <div class="card ${red ? "red" : ""}">
+      <div class="card ${red ? "red" : ""}" onclick="playCard(${card.value}, '${card.suit}')">
         <div class="card-corner">
           <span>${card.name}</span>
           <span>${card.suit}</span>
@@ -130,6 +130,30 @@
       currentGame.players[currentGame.firstAttacker].name
     );
   }
+function playCard(value, suit) {
+  if (!currentGame) return;
+
+  const hand = currentGame.players[0].hand;
+
+  const cardIndex = hand.findIndex(
+    card => card.value === value && card.suit === suit
+  );
+
+  if (cardIndex === -1) return;
+
+  if (currentGame.phase !== "attack") return;
+
+  const card = hand.splice(cardIndex, 1)[0];
+
+  currentGame.table.push({
+    card,
+    player: 0
+  });
+
+  currentGame.phase = "defend";
+
+  renderGame();
+}
 </script>
   
 </body>
