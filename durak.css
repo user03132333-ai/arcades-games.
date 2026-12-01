@@ -1,1 +1,212 @@
+<main class="game">
 
+  <header class="game-header">
+    <a href="index.html" class="back-button">← НАЗАД</a>
+    <h1>DURAK.exe</h1>
+    <div class="deck-counter">КОЛОДА: 36</div>
+  </header>
+
+  <section class="game-table">
+
+    <div class="opponents" id="opponents">
+      <!-- Здесь будут боты -->
+    </div>
+
+    <div class="table-center">
+
+      <div class="trump-area">
+        <span>КОЗЫРЬ</span>
+        <div id="trumpCard"></div>
+      </div>
+
+      <div class="played-cards" id="playedCards">
+        <!-- Здесь будут карты на столе -->
+      </div>
+
+    </div>
+
+    <div class="player-area">
+      <div class="player-info">ВАШИ КАРТЫ</div>
+      <div class="player-hand" id="playerHand">
+        <!-- Здесь будут ваши карты -->
+      </div>
+    </div>
+
+  </section>
+
+  <footer class="game-controls">
+    <button id="takeButton">ВЗЯТЬ</button>
+    <button id="passButton">БИТО</button>
+  </footer>
+
+</main>* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #090b10;
+  color: #e8eaf0;
+  font-family: Arial, sans-serif;
+}
+
+.game {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.game-header h1 {
+  margin: 0;
+  font-size: 25px;
+  letter-spacing: 4px;
+  color: #fff;
+}
+
+.back-button {
+  color: #a5a9b5;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.deck-counter {
+  color: #9299a9;
+  font-size: 12px;
+}
+
+.game-table {
+  flex: 1;
+  min-height: 430px;
+  border: 1px solid #252b38;
+  border-radius: 14px;
+  background: #10141d;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.opponents {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.table-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  min-height: 150px;
+}
+
+.trump-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #777f90;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.played-cards {
+  min-width: 120px;
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.player-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.player-info {
+  color: #9299a9;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.player-hand {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 110px;
+}
+
+.game-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.game-controls button {
+  padding: 13px 30px;
+  border: 1px solid #343d50;
+  border-radius: 7px;
+  background: #171e2b;
+  color: white;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.game-controls button:hover {
+  background: #26334a;
+  border-color: #7185ad;
+}
+
+max-width: 600px {
+  .game {
+    padding: 12px;
+    gap: 15px;
+  }
+
+  .game-header h1 {
+    font-size: 19px;
+    letter-spacing: 2px;
+  }
+
+  .game-table {
+    padding: 14px 8px;
+    min-height: 500px;
+  }
+
+  .table-center {
+    gap: 12px;
+  }
+
+  .played-cards {
+    min-width: 100px;
+  }
+
+  .player-hand {
+    gap: 5px;
+  }
+
+  .game-controls button {
+    padding: 12px 20px;
+  }
+}
