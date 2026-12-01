@@ -1,0 +1,37 @@
+.games {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.game-card {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+max-width: 750px {
+  .games {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .game-card {
+    width: 100%;
+    margin: 0;
+  }
+
+  #gameScreen {
+    height: 100dvh;
+    overflow: hidden;
+    touch-action: none;
+    overscroll-behavior: none;
+  }
+
+  .game-canvas {
+    max-width: 100%;
+    height: auto;
+    touch-action: none;
+  }
+}
