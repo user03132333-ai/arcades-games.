@@ -65,35 +65,72 @@
 
   <script src="durak.js"></script>
 
-  <script>
-    function startGame() {
-      const count = Number(
-        document.getElementById("playerCount").value
-      );
+<script>
+  let currentGame = null;
 
-      const game = DurakCore.createGame(count);
-
-      let output = `
-        <h2>Игра создана!</h2>
-        <p>Козырь: ${game.trumpSuit}</p>
-        <p>Карта козыря: ${game.trumpCard.name}${game.trumpCard.suit}</p>
-        <p>Первым атакует: ${game.players[game.firstAttacker].name}</p>
-        <p>Карт в колоде: ${game.deck.length}</p>
-      `;
-
-      for (const player of game.players) {
-        output += `
-          <h3>${player.name}</h3>
-          <p>${player.hand.map(card =>
-            card.name + card.suit
-          ).join(" | ")}</p>
-          <p>Количество карт: ${player.hand.length}</p>
-        `;
-      }
-
-      document.getElementById("result").innerHTML = output;
+  function createCardHTML(card, back = false) {
+    if (back) {
+      return '<div class="card back"></div>';
     }
-  </script>
 
+    const red = card.suit === "♥" || card.suit === "♦";
+
+    return `
+      <div class="card ${red ? "red" : ""}">
+        <div class="card-corner">
+          <span>${card.name}</span>
+          <span>${card.suit}</span>
+        </div>
+        <div class="card-center">${card.suit}</div>
+      </div>
+    `;
+  }
+
+  function renderGame() {
+    if (!currentGame) return;
+
+    const game = currentGame;
+
+    document.querySelector(".deck-counter").textContent =
+      "КОЛОДА: " + game.deck.length;
+
+    document.getElementById("trumpCard").innerHTML =
+      createCardHTML(game.trumpCard);
+
+    document.getElementById("playerHand").innerHTML =
+      game.players[0].hand.map(card => createCardHTML(card)).join("");
+
+    document.getElementById("opponents").innerHTML =
+      game.players.slice(1).map(player => `
+        <div class="opponent">
+          <div>${player.name}</div>
+          <div class="opponent-cards">
+            ${Array.from(
+              { length: player.hand.length },
+              () => createCardHTML(null, true)
+            ).join("")}
+          </div>
+          <small>Карт: ${player.hand.length}</small>
+        </div>
+      `).join("");
+  }
+
+  function startGame() {
+    const count = Number(
+      document.getElementById("playerCount").value
+    );
+
+    currentGame = DurakCore.createGame(count);
+
+    renderGame();
+
+    console.log("Игра создана:", currentGame);
+    console.log(
+      "Первым атакует:",
+      currentGame.players[currentGame.firstAttacker].name
+    );
+  }
+</script>
+  
 </body>
 </html>
