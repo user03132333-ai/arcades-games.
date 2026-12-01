@@ -900,7 +900,7 @@ function updateFlappy(time) {
 
 if(Math.random()<.012*delta){
   const gap = 155;
-  const top = 45 + Math.random() * 130;
+  let top = 45 + Math.random() * 130;
 
     if (pipes.length > 0) {
         const previous = pipes[pipes.length - 1].top;
