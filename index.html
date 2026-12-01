@@ -903,6 +903,11 @@ if(Math.random()<.012*delta){
   const gap = 155;
   const top = 45 + Math.random() * 130;
 
+    if (pipes.length > 0) {
+        const previous = pipes[pipes.length - 1].top;
+        top = Math.max(previous - 45, Math.min(previous + 45, top));
+    }
+    
   pipes.push({
     x: 410,
     top,
@@ -1104,7 +1109,7 @@ function drawTetris() {
     if(!board) return;
 
     tx.fillStyle="#080d13";
-    tx.fillRect(0,0,300,400);
+    tx.fillRect(0,0,tc.width,tc.height);
 
     for(let y=0;y<H;y++) {
         for(let x=0;x<W;x++) {
