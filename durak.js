@@ -117,13 +117,20 @@ function createGame(playerCount = 2) {
     }
   }
 
-  return {
-    players,
-    deck,
-    trumpCard,
-    trumpSuit,
-    firstAttacker
-  };
+return {
+  players,
+  deck,
+  trumpCard,
+  trumpSuit,
+  firstAttacker,
+
+  // Состояние игрового стола
+  table: [],
+  attacker: firstAttacker,
+  defender: (firstAttacker + 1) % playerCount,
+  phase: "attack",
+  finished: false
+};
 }
 
 // Делаем функции доступными другим файлам
