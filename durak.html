@@ -20,7 +20,48 @@
 
   <button onclick="startGame()">Начать игру</button>
 
-  <div id="result"></div>
+  <main class="game">
+
+  <header class="game-header">
+    <a href="index.html" class="back-button">← НАЗАД</a>
+    <h1>DURAK.exe</h1>
+    <div class="deck-counter">КОЛОДА: 36</div>
+  </header>
+
+  <section class="game-table">
+
+    <div class="opponents" id="opponents">
+      <!-- Здесь будут боты -->
+    </div>
+
+    <div class="table-center">
+
+      <div class="trump-area">
+        <span>КОЗЫРЬ</span>
+        <div id="trumpCard"></div>
+      </div>
+
+      <div class="played-cards" id="playedCards">
+        <!-- Здесь будут карты на столе -->
+      </div>
+
+    </div>
+
+    <div class="player-area">
+      <div class="player-info">ВАШИ КАРТЫ</div>
+      <div class="player-hand" id="playerHand">
+        <!-- Здесь будут ваши карты -->
+      </div>
+    </div>
+
+  </section>
+
+  <footer class="game-controls">
+    <button id="takeButton">ВЗЯТЬ</button>
+    <button id="passButton">БИТО</button>
+  </footer>
+
+</main>
 
   <script src="durak.js"></script>
 
