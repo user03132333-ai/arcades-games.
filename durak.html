@@ -74,23 +74,31 @@
 <script>
   let currentGame = null;
 
-  function createCardHTML(card, back = false) {
-    if (back) {
-      return '<div class="card back"></div>';
-    }
+  function createCardHTML(card, back = false, dealing = false, delay = 0) {
+  const animation = dealing ? "dealing" : "";
 
-    const red = card.suit === "♥" || card.suit === "♦";
-
+  if (back) {
     return `
-      <div class="card ${red ? "red" : ""}" onclick="playCard(${card.value}, '${card.suit}')">
-        <div class="card-corner">
-          <span>${card.name}</span>
-          <span>${card.suit}</span>
-        </div>
-        <div class="card-center">${card.suit}</div>
+      <div class="card back ${animation}"
+           style="animation-delay: ${delay}ms">
       </div>
     `;
   }
+
+  const red = card.suit === "♥" || card.suit === "♦";
+
+  return `
+    <div class="card ${red ? "red" : ""} ${animation}"
+         style="animation-delay: ${delay}ms"
+         onclick="playCard(${card.value}, '${card.suit}')">
+      <div class="card-corner">
+        <span>${card.name}</span>
+        <span>${card.suit}</span>
+      </div>
+      <div class="card-center">${card.suit}</div>
+    </div>
+  `;
+}
 
   function renderGame() {
     if (!currentGame) return;
