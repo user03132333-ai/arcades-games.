@@ -100,7 +100,7 @@
   `;
 }
 
-  function renderGame() {
+  function renderGame(animate = false) {
     if (!currentGame) return;
 
     const game = currentGame;
@@ -111,8 +111,10 @@
     document.getElementById("trumpCard").innerHTML =
       createCardHTML(game.trumpCard);
 
-    document.getElementById("playerHand").innerHTML =
-      game.players[0].hand.map(card => createCardHTML(card)).join("");
+document.getElementById("playerHand").innerHTML =
+  game.players[0].hand.map((card, i) =>
+    createCardHTML(card, false, animate, i * 100)
+  ).join("");
 
     document.etElementById("PlayedCards").innerHTML = game.table.map(item => createCardHTML(item.card)).join("");
     document.getElementById("opponents").innerHTML =
@@ -122,7 +124,7 @@
           <div class="opponent-cards">
             ${Array.from(
               { length: player.hand.length },
-              () => createCardHTML(null, true)
+              (_, i) => createCardHTML(null, true, animate, i * 100)
             ).join("")}
           </div>
           <small>Карт: ${player.hand.length}</small>
