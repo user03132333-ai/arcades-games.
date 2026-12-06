@@ -294,6 +294,21 @@ max-width: 600px {
   background: #a0ffca;
   box-shadow: 0 0 15px #70ffb055;
 }
+  @keyframes dealCard {
+  from {
+    opacity: 0;
+    transform: translateY(-45px) scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card.dealing {
+  animation: dealCard 0.35s ease-out both;
+}
   .game-controls button {
     padding: 12px 20px;
   }
