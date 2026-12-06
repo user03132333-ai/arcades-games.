@@ -237,7 +237,63 @@ max-width: 600px {
   .card-center {
     font-size: 19px;
   }
+.setup-panel {
+  max-width: 500px;
+  width: calc(100% - 30px);
+  margin: 25px auto;
+  padding: 25px;
+  background: #10141d;
+  border: 1px solid #252b38;
+  border-radius: 12px;
 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.setup-title {
+  color: #70ffb0;
+  font-size: 16px;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.setup-panel label {
+  color: #9299a9;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.setup-panel select {
+  width: 100%;
+  max-width: 300px;
+  padding: 13px;
+  background: #090b10;
+  color: white;
+  border: 1px solid #343d50;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.setup-start {
+  width: 100%;
+  max-width: 300px;
+  padding: 16px;
+  background: #70ffb0;
+  color: #090b10;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.setup-start:hover {
+  background: #a0ffca;
+  box-shadow: 0 0 15px #70ffb055;
+}
   .game-controls button {
     padding: 12px 20px;
   }
