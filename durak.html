@@ -100,6 +100,7 @@
     document.getElementById("playerHand").innerHTML =
       game.players[0].hand.map(card => createCardHTML(card)).join("");
 
+    document.etElementById("PlayedCards").innerHTML = game.table.map(item => createCardHTML(item.card)).join("");
     document.getElementById("opponents").innerHTML =
       game.players.slice(1).map(player => `
         <div class="opponent">
@@ -114,7 +115,29 @@
         </div>
       `).join("");
   }
+function playCard(value, suit) {
+  if (!currentGame) return;
 
+  const hand = currentGame.players[0].hand;
+
+  const cardIndex = hand.findIndex(
+    card => card.value === value && card.suit === suit
+  );
+
+  if (cardIndex === -1) return;
+  if (currentGame.phase !== "attack") return;
+
+  const card = hand.splice(cardIndex, 1)[0];
+
+  currentGame.table.push({
+    card: card,
+    player: 0
+  });
+
+  currentGame.phase = "defend";
+
+  renderGame();
+}
   function startGame() {
     const count = Number(
       document.getElementById("playerCount").value
