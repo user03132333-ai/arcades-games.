@@ -7,19 +7,25 @@
   <link rel="stylesheet" href="durak.css">
 </head>
 <body>
+  
+<section class="setup-panel">
 
-  <h1>DURAK.exe</h1>
+  <div class="setup-title">НАСТРОЙКА ИГРЫ</div>
 
-  <label for="playerCount">Количество игроков:</label>
+  <label for="playerCount">КОЛИЧЕСТВО ИГРОКОВ</label>
 
   <select id="playerCount">
-    <option value="2">2 игрока</option>
-    <option value="3">3 игрока</option>
-    <option value="4">4 игрока</option>
+    <option value="2">2 ИГРОКА</option>
+    <option value="3">3 ИГРОКА</option>
+    <option value="4">4 ИГРОКА</option>
   </select>
 
-  <button onclick="startGame()">Начать игру</button>
+  <button class="setup-start" onclick="startGame()">
+    НАЧАТЬ ИГРУ →
+  </button>
 
+</section>
+  
   <main class="game">
 
   <header class="game-header">
